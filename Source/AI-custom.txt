@@ -1,0 +1,28 @@
+# 自定义补充规则。每行一条，不写代理策略或节点信息。
+# OpenAI 网络清单
+# https://help.openai.com/en/articles/9247338
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN,cdn.openaimerge.com
+
+# 登录、身份验证及人机验证的共享域名默认关闭。需要时取消对应行的注释。
+# DOMAIN,challenges.cloudflare.com
+# DOMAIN,cdn.workos.com
+# DOMAIN,forwarder.workos.com
+# DOMAIN,frontend-apps-multi-region.workos.com
+# DOMAIN,images.workoscdn.com
+# DOMAIN,setup.workos.com
+# DOMAIN,workos.imgix.net
+
+# GitHub Copilot 建议接口
+# https://docs.github.com/en/copilot/reference/copilot-allowlist-reference
+DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,origin-tracker.githubusercontent.com
+
+# 可选的客服、支付、遥测与邮件服务
+# DOMAIN-SUFFIX,ct.sendgrid.net
+# DOMAIN-SUFFIX,intercom.io
+# DOMAIN-SUFFIX,intercomcdn.com
+# DOMAIN,humb.apple.com
+# DOMAIN,js.stripe.com
+# DOMAIN,o207216.ingest.sentry.io
+# DOMAIN,rum.browser-intake-datadoghq.com

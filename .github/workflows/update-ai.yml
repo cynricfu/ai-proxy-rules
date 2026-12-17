@@ -1,0 +1,43 @@
+name: Refresh AI rules
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '37 20 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'Source/AI-custom.txt'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/update-ai.yml'
+
+permissions:
+  contents: write
+concurrency:
+  group: refresh-ai
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Test and assemble
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/update_ai.py
+      - name: Publish only changed data
+        run: |
+          git add -- Rule/AI.txt Rule/AI-NoVoice.txt
+          if git diff --cached --quiet; then
+            echo "No rule changes."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh AI rules'
+          git push origin HEAD:main
